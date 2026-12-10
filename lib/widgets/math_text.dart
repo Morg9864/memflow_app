@@ -36,7 +36,7 @@ class MathText extends StatelessWidget {
             formula,
             mathStyle: MathStyle.text,
             textStyle: style,
-            onErrorFallback: (_) => Text('\\$\\$$formula\\$\\$', style: style),
+            onErrorFallback: (_) => Text(r'$$' + formula + r'$$', style: style),
           ),
         ),
       );
