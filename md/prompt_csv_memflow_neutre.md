@@ -84,8 +84,6 @@ La réponse correcte doit être :
 
 N'ajoute aucune information externe au document.
 
-Pour une formule mathématique, écris le LaTeX entre deux délimiteurs `$$`, par exemple `$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n} x_i$$`. Le texte hors des délimiteurs reste du texte ordinaire. Applique cette convention aussi aux questions, aux faux choix, aux indices et aux explications, et n'échappe pas les antislashs du LaTeX dans le CSV.
-
 Pour chaque carte, renseigne `source` avec la section, le chapitre ou le paragraphe du document qui justifie la réponse. Utilise un libellé stable et précis, par exemple `Chapitre 2 — § 2.3`. N'invente pas de référence : si le document ne comporte pas de numérotation, reprends son titre de section.
 
 ## Faux choix
@@ -103,19 +101,28 @@ Attention sur un point : Les mauvaises réponses doivent faire plus ou moins la 
 
 ## Indice
 
-L'indice est masqué pendant la révision et l'apprenant choisit de l'afficher ou non. Prévois donc un indice utile quel que soit le niveau de la carte, y compris au niveau 1 : ne laisse pas l'indice vide ou égal à "-" uniquement parce que la question est facile.
+Chaque carte doit avoir un indice court, clair et utile. Memflow permet de masquer les indices jusqu'à ce que la personne en ait besoin : adapte donc leur précision au niveau de la carte, sans révéler la réponse.
 
-L'indice doit être court, clair, lié à la question et assez précis pour aider réellement l'apprenant à retrouver la réponse. Ajuste sa précision à la difficulté : pour une question facile, un rappel du concept ou du contexte suffit ; pour les niveaux supérieurs, tu peux orienter vers la règle, la relation entre notions ou l'étape de raisonnement pertinente.
+- Niveau 1 : donne un repère volontairement vague sur le thème, la catégorie ou le contexte à mobiliser. L'indice doit orienter la réflexion sans fournir la réponse.
+- Niveau 2 : donne un repère plus précis sur l'aspect, la condition ou l'étape à retrouver.
+- Niveau 3 : donne un repère encore plus ciblé sur le raisonnement, la relation ou la distinction à examiner, sans formuler la réponse ni en livrer un élément décisif.
+- Niveau 4 : donne un repère utile et adapté à la question, sans révéler la réponse.
 
-Même s'il peut être plus précis qu'un simple encouragement à réfléchir, l'indice ne doit pas devenir une réponse déguisée. Ne recopie pas la réponse, ne la reformule pas presque à l'identique et ne donne pas son élément décisif. Après avoir lu l'indice, l'apprenant doit encore se rappeler ou raisonner pour produire la réponse.
+N'utilise pas `-` pour un indice de niveau 1 : rédige un indice vague mais utile.
 
-Exemple mauvais indice :
+Exemple mauvais indice : 
 
-> Question : Qu'est-ce qu'une obligation en droit civil ? Réponse : Un lien juridique entre un créancier et un débiteur qui porte sur une prestation. Hint : C'est un lien juridique entre un créancier et un débiteur qui porte sur une prestation.
+> Question : Qu'est-ce qu'une obligation en droit civil ? Hint : C'est un lien juridique entre deux personnes.
 
 Exemple bon indice :
 
-> Question : Qu'est-ce qu'une obligation en droit civil ? Réponse : Un lien juridique entre un créancier et un débiteur qui porte sur une prestation. Hint : Pense aux rôles de la personne qui peut réclamer et de celle qui doit exécuter.
+> Question : Qu'est-ce qu'une obligation en droit civil ?
+>
+> Niveau 1 : Replace cette notion dans son domaine juridique général.
+>
+> Niveau 2 : Pense au rapport entre les personnes concernées.
+>
+> Niveau 3 : Repère comment les rôles des personnes s'articulent dans ce rapport.
 
 
 ## Explication
@@ -157,11 +164,19 @@ Autre exemple, pour distinguer deux mécanismes décrits dans le document :
 
 Si le document ne permet pas un développement plus long, reste concis et explicite la relation qu'il donne. N'invente pas de détails et n'ajoute pas de remplissage pour atteindre un nombre de phrases.
 
+## Formules et notation mathématique (LaTeX)
+
+- Dans les questions, réponses, distracteurs, indices et explications, écris les expressions mathématiques en LaTeX et encadre chacune par deux signes dollar de chaque côté : `$$\frac{\sigma}{\sqrt{n}}$$`. Applique aussi cette convention aux formules visibles dans le texte à trous. Si le document ne contient pas de notation mathématique pertinente, n'en ajoute pas.
+- Laisse la prose hors des délimiteurs. Exemple : `Pour $$n>1$$, quelle est la variance de $$\bar{X}$$ ?`. Délimite chaque expression séparément ; garde une équation entière à l'intérieur d'une seule paire. N'utilise ni `$…$`, ni `\(…\)`, ni `\[…\]`, ni bloc de code pour signaler le LaTeX dans le CSV.
+- Préserve la notation et le sens des formules du document. Utilise des commandes usuelles, par exemple `\frac`, `\sqrt`, `\sum`, `\int` ou `\sigma`. Dans le CSV, écris un seul antislash par commande : `\frac`, pas `\\frac`. N'insère pas de barre verticale brute `|` dans les formules : écris par exemple `\Pr(A\mid B)` ou `\lvert x\rvert`. Applique les règles de guillemets CSV, notamment si un champ contient une virgule ou un point-virgule.
+- Si la bonne réponse est une formule, donne aux trois distracteurs le même type de notation. Vérifie qu'aucun ne lui est mathématiquement équivalent, même s'il est écrit différemment.
+- Ne place pas de formule dans un trou `{{…}}`, ni de trou à l'intérieur d'une paire `$$…$$`. Une formule complète peut rester visible à côté du trou si elle ne révèle pas la réponse. Si la question demande de restituer une formule entière, construis plutôt le trou sur une grandeur, une opération, une condition ou une relation déterminante, formulée en mots. Garde alors `cloze_answers` et `cloze_word_bank` en texte simple.
+
 ## Texte à trou
 
-Quand c'est pertinent, crée aussi un vrai texte à trous utile pour réviser la même information sous une autre forme.
+Crée un vrai texte à trous pour chaque carte afin de réviser la même information sous une autre forme. Ce champ est obligatoire pour toutes les cartes.
 
-Ne crée pas mécaniquement un texte à trous pour chaque question si cela donne une phrase artificielle ou peu pédagogique. Le texte à trous doit être naturel, clair et réellement utile à mémoriser.
+Le texte à trous doit être naturel, clair et réellement utile à mémoriser. Reformule la question en une phrase de rappel fluide si nécessaire ; ne laisse jamais le texte à trous vide et ne fabrique pas une phrase artificielle.
 
 Le mode texte à trous de Memflow fonctionne avec :
 
@@ -183,6 +198,7 @@ Règles de qualité pour les textes à trous :
 - harmonise la forme des options d'une même banque : article ou non, singulier ou pluriel, genre, niveau de précision et casse initiale ;
 - n'utilise jamais la casse comme indice involontaire : si la bonne réponse apparaît en minuscule dans la phrase, les distracteurs ne doivent pas la trahir par une majuscule initiale, sauf contrainte intrinsèque impossible à éviter ;
 - avant de valider une bank, remplace mentalement le trou par chaque option et supprime toute proposition qui donne une phrase syntaxiquement cassée, sémantiquement incohérente ou manifestement hors cadre ;
+- si le texte contient de la notation mathématique, garde les formules délimitées hors des trous `{{…}}` et vérifie que les formules visibles ne révèlent pas les réponses ;
 - `cloze_answers` doit reprendre exactement les bonnes réponses dans l'ordre des trous ;
 - `cloze_word_bank` doit contenir toutes les bonnes réponses, plus quelques distracteurs plausibles.
 
@@ -261,18 +277,17 @@ Contraintes techniques obligatoires :
 - Ne pas créer de doublons inutiles : deux cartes ne doivent pas poser la même question sur la même information, même avec une reformulation superficielle.
 - Ne pas faire de questions trop vagues.
 - Ne jamais créer de questions liés à des images, graphiques, schémas ou tableaux, sauf si le texte les décrit explicitement.
-- Les champs obligatoires sont toujours remplis : `collection`, `deck`, `question`, `correct_answer`, `wrong_answer_1`, `wrong_answer_2`, `wrong_answer_3`, `explanation`, `level` et `source`.
-- Les champs optionnels `hint`, `tags`, `cloze_text`, `accepted_answers`, `cloze_answers` et `cloze_word_bank` peuvent être vides uniquement lorsque leur usage n'est pas pertinent. Prévois normalement un `hint` à chaque niveau ; ne le laisse pas vide en raison du niveau de difficulté et n'utilise jamais `-` comme valeur de remplacement.
+- Les champs obligatoires sont toujours remplis : `collection`, `deck`, `question`, `correct_answer`, `wrong_answer_1`, `wrong_answer_2`, `wrong_answer_3`, `hint`, `explanation`, `level`, `source`, `cloze_text`, `cloze_answers` et `cloze_word_bank`.
+- Les champs optionnels `tags` et `accepted_answers` peuvent être vides uniquement lorsque leur usage n'est pas pertinent. N'utilise jamais `-` comme valeur technique de remplacement.
 - Respecter exactement le format CSV décrit.
-- Pour une carte sans texte à trous, laisse `cloze_text`, `cloze_answers` et `cloze_word_bank` vides.
-- Pour une carte avec texte à trous, remplis toujours les trois champs cloze et respecte toutes les règles cloze.
+- Chaque carte doit avoir un texte à trous : remplis toujours `cloze_text`, `cloze_answers` et `cloze_word_bank`.
 - Vérifie que `correct_answer` est différente de chacune des trois mauvaises réponses et que les trois mauvaises réponses sont différentes entre elles.
 - Vérifie que les mauvaises réponses sont plausibles, de longueur comparable à la bonne réponse et grammaticalement compatibles avec la question.
 - Vérifie que `accepted_answers`, lorsqu'il est rempli, contient la bonne réponse ou une formulation réellement équivalente.
 
-Règles strictes spécifiques au texte à trous :
+Règles strictes spécifiques au texte à trous, obligatoires pour chaque carte :
 
-- si `cloze_text` est rempli, alors `cloze_answers` et `cloze_word_bank` doivent aussi être remplis ;
+- `cloze_text`, `cloze_answers` et `cloze_word_bank` doivent tous être remplis ;
 - `cloze_answers` doit contenir exactement autant d'éléments qu'il y a de trous dans `cloze_text` ;
 - `cloze_word_bank` doit contenir toutes les bonnes réponses et quelques distracteurs plausibles ;
 - chaque entrée de `cloze_word_bank` doit être grammaticalement compatible avec l'emplacement du trou ;
@@ -290,11 +305,13 @@ Avant de produire la réponse finale, contrôle chaque ligne comme si elle allai
 4. vérifie que `level` est un entier entre 1 et 4 ;
 5. vérifie qu'aucune ligne ne contient de séparateur `;` non protégé dans un champ ;
 6. vérifie l'unicité de la bonne réponse et des mauvaises réponses, ainsi que l'absence de doublons de questions ;
-7. pour chaque cloze, compte les occurrences de `{{...}}`, compare ce nombre à `cloze_answers`, vérifie que le contenu des placeholders correspond aux réponses dans le même ordre, puis vérifie que chaque réponse apparaît dans `cloze_word_bank` avec la bonne multiplicité ;
-8. vérifie que `source` permet de retrouver la partie du document à l'origine de la carte ;
-9. relis chaque `explanation` comme une personne qui vient de se tromper : vérifie qu'elle explique la notion et apporte une aide concrète au-delà de la réponse elle-même, avec des éléments retrouvables dans le document ; réécris toute simple reformulation, opposition « X plutôt que Y » non expliquée ou phrase de remplissage ;
-10. vérifie que les explications sont adaptées à leurs questions et ne reposent pas sur un modèle générique répété ;
-11. supprime tout texte situé avant ou après le CSV.
+7. pour chaque carte, vérifie que `cloze_text`, `cloze_answers` et `cloze_word_bank` sont remplis ; compte les occurrences de `{{...}}`, compare ce nombre à `cloze_answers`, vérifie que le contenu des placeholders correspond aux réponses dans le même ordre, puis vérifie que chaque réponse apparaît dans `cloze_word_bank` avec la bonne multiplicité ;
+8. vérifie que chaque `hint` est utile, adapté au niveau et ne révèle pas la réponse ; les indices des niveaux 2 et 3 doivent être plus ciblés que celui du niveau 1 ;
+9. vérifie que `source` permet de retrouver la partie du document à l'origine de la carte ;
+10. relis chaque `explanation` comme une personne qui vient de se tromper : vérifie qu'elle explique la notion et apporte une aide concrète au-delà de la réponse elle-même, avec des éléments retrouvables dans le document ; réécris toute simple reformulation, opposition « X plutôt que Y » non expliquée ou phrase de remplissage ;
+11. vérifie que les explications sont adaptées à leurs questions et ne reposent pas sur un modèle générique répété ;
+12. vérifie que chaque expression mathématique est délimitée par une paire `$$…$$`, que les antislashs sont conservés sans double échappement, qu'aucune barre verticale `|` n'entre en conflit avec le séparateur des listes et qu'aucun trou ne coupe ni ne contient une formule ;
+13. supprime tout texte situé avant ou après le CSV.
 
 Si une ligne ne respecte pas une contrainte, corrige-la avant de répondre. Ne remplace pas une erreur par une explication textuelle hors du CSV.
 
@@ -306,6 +323,14 @@ Le CSV est réussi si une personne qui maîtrise toutes les questions générée
 
 ## Exemple format (pour un cours de droit)
 
-Droit des contrats informatiques;Chapitre 1 — Droit des obligations et des contrats;Le droit des obligations est une branche de quel droit ?;Le droit civil;Le droit pénal;Le droit administratif;Le droit commercial;-;Le droit des obligations relève du droit civil et étudie les liens juridiques entre créanciers et débiteurs. Il permet notamment de déterminer ce qu'une personne peut exiger d'une autre et ce que cette dernière doit accomplir.;1;obligation|droit-civil;Chapitre 1 — Droit des obligations et des contrats;Le droit des obligations est une branche du {{droit civil}}.;le droit civil|droit civil;droit civil;droit civil|droit pénal|droit administratif|droit commercial
+Droit des contrats informatiques;Chapitre 1 — Droit des obligations et des contrats;Le droit des obligations est une branche de quel droit ?;Le droit civil;Le droit pénal;Le droit administratif;Le droit commercial;Replace les obligations dans leur domaine juridique général.;Le droit des obligations relève du droit civil et étudie les liens juridiques entre créanciers et débiteurs. Il permet notamment de déterminer ce qu'une personne peut exiger d'une autre et ce que cette dernière doit accomplir.;1;obligation|droit-civil;Chapitre 1 — Droit des obligations et des contrats;Le droit des obligations est une branche du {{droit civil}}.;le droit civil|droit civil;droit civil;droit civil|droit pénal|droit administratif|droit commercial
 
-Droit des contrats informatiques;Chapitre 1 — Droit des obligations et des contrats;En droit civil, qu'est-ce qu'une obligation ?;Un lien juridique entre deux personnes (créancier et débiteur);Une sanction pénale imposée par un juge;Un droit de propriété sur un bien;Une obligation fiscale envers l'État;Distingue le rôle du créancier de celui du débiteur.;Une obligation est un lien juridique entre un créancier et un débiteur, par lequel le débiteur s'engage à faire, ne pas faire ou donner quelque chose au créancier. Le créancier peut exiger la prestation et le débiteur doit l'exécuter : leurs rôles se définissent par cette relation.;3;obligation|definition;Chapitre 1 — Droit des obligations et des contrats;Une obligation est un {{lien juridique}} entre un {{créancier}} et un {{débiteur}}.;Un lien juridique entre deux personnes (créancier et débiteur)|Un lien juridique entre un créancier et un débiteur|lien juridique entre un créancier et un débiteur;lien juridique|créancier|débiteur;lien juridique|créancier|débiteur|propriétaire|juge|administration
+Droit des contrats informatiques;Chapitre 1 — Droit des obligations et des contrats;En droit civil, qu'est-ce qu'une obligation ?;Un lien juridique entre deux personnes (créancier et débiteur);Une sanction pénale imposée par un juge;Un droit de propriété sur un bien;Une obligation fiscale envers l'État;Repère les rôles réciproques des deux personnes et le lien qui les unit.;Une obligation est un lien juridique entre un créancier et un débiteur, par lequel le débiteur s'engage à faire, ne pas faire ou donner quelque chose au créancier. Le créancier peut exiger la prestation et le débiteur doit l'exécuter : leurs rôles se définissent par cette relation.;3;obligation|definition;Chapitre 1 — Droit des obligations et des contrats;Une obligation est un {{lien juridique}} entre un {{créancier}} et un {{débiteur}}.;Un lien juridique entre deux personnes (créancier et débiteur)|Un lien juridique entre un créancier et un débiteur|lien juridique entre un créancier et un débiteur;lien juridique|créancier|débiteur;lien juridique|créancier|débiteur|propriétaire|juge|administration
+
+## Exemple format (pour un cours de statistiques)
+
+Exemple de ligne à placer après le header. Les formules sont délimitées par `$$`, les virgules sont protégées par les guillemets CSV et le trou reste en texte simple.
+
+```csv
+Statistiques;Chapitre 1 — Statistiques descriptives;"Si $$x_1, \ldots, x_n$$ sont les valeurs observées, comment calcule-t-on leur moyenne ?";$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n} x_i$$;$$\bar{x}=\frac{1}{n-1}\sum_{i=1}^{n} x_i$$;$$\bar{x}=\frac{x_1+x_n}{2}$$;$$\bar{x}=\sum_{i=1}^{n} x_i$$;Repère ce qui doit normaliser la somme.;"On additionne les valeurs, puis on divise par $$n$$, le nombre d'observations. La division donne la valeur que prendrait chaque observation si la somme était répartie à parts égales.";2;statistiques|moyenne;Chapitre 1 — Statistiques descriptives;"Pour obtenir la moyenne, on divise la somme des observations par {{le nombre d'observations}}.";;le nombre d'observations;la plus grande observation|la somme des carrés|le nombre d'observations|l'étendue des observations
+```
