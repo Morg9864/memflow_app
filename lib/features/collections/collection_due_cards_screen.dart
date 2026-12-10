@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../app/providers.dart';
 import '../../domain/models/models.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/math_text.dart';
 import '../../widgets/ui.dart';
 import 'collection_list_widgets.dart';
 import 'paginated_list_controller.dart';
@@ -251,8 +252,8 @@ class _DueCardTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      card.question,
+                    MathText(
+                      text: card.question,
                       style: theme.textTheme.titleMedium,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,

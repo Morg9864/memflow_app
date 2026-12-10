@@ -176,6 +176,7 @@ collection;deck;question;correct_answer;wrong_answer_1;wrong_answer_2;wrong_answ
 
 Rappels importants :
 
+- Entourez une formule mathématique de `$$` dans une question, une réponse, un indice ou une explication CSV. Par exemple : `Moyenne des $$x_1, x_2, \ldots, x_n$$ ?` et `$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n} x_i$$`. Le reste du champ s'affiche normalement. Gardez les antislashs tels quels et appliquez les guillemets habituels du CSV si le champ contient le séparateur, un guillemet ou un retour à la ligne.
 - `accepted_answers` sert au mode `saisie libre`.
 - `cloze_text` + `cloze_answers` + `cloze_word_bank` servent au vrai mode `texte à trous`.
 - `cloze_text` utilise des trous au format `{{réponse}}`.

@@ -1,13 +1,17 @@
 import 'package:memflow/theme/app_icons.dart';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:memflow/app/app_scaffold_messenger.dart';
 import 'package:memflow/app/providers.dart';
 import 'package:memflow/domain/models/models.dart';
+import 'package:memflow/domain/services/card_mode_service.dart';
+import 'package:memflow/domain/services/csv_import_service.dart';
 import 'package:memflow/features/study/study_controller.dart';
 import 'package:memflow/features/study/study_screen.dart';
 import 'package:memflow/theme/app_theme.dart';
@@ -30,6 +34,7 @@ StudyCard _card(
   TestMode mode, {
   String question = 'Quelle est la bonne ?',
   String explanation = 'Parce que c’est ainsi.',
+  String correctAnswer = _good,
   bool longWrong = false,
 }) {
   final isCloze = mode == TestMode.cloze;
@@ -38,7 +43,7 @@ StudyCard _card(
     collectionId: 'bio',
     deckId: 'deck-1',
     question: question,
-    correctAnswer: isCloze ? 'réplication' : _good,
+    correctAnswer: isCloze ? 'réplication' : correctAnswer,
     wrongAnswers: longWrong
         ? const ['$_bad1 $_long', '$_bad2 $_long', '$_bad3 $_long']
         : const [_bad1, _bad2, _bad3],
@@ -165,6 +170,47 @@ Color? _feedbackColor(WidgetTester tester, String upperLabel) =>
 
 void main() {
   final theme = AppTheme.light();
+
+  testWidgets('renders imported statistics formulas on both flashcard faces', (
+    tester,
+  ) async {
+    const question = r'Quelle est la moyenne de $$x_1, x_2, \ldots, x_n$$ ?';
+    const answer = r'$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n} x_i$$';
+    const header =
+        'collection,deck,question,correct_answer,wrong_answer_1,'
+        'wrong_answer_2,wrong_answer_3,hint,explanation,level';
+    final csv =
+        '$header\nStatistiques,Estimateurs,"$question","$answer",A,B,C,,,2';
+    final preview = CsvImportService(
+      const CardModeService(),
+    ).parse(utf8.encode(csv));
+
+    expect(preview.issues, isEmpty);
+    final imported = preview.cards.single;
+    expect(imported.question, question);
+    expect(imported.correctAnswer, answer);
+    await _pump(
+      tester,
+      cards: [
+        _card(
+          'stats',
+          TestMode.classicFlashcard,
+          question: imported.question,
+          correctAnswer: imported.correctAnswer,
+        ),
+      ],
+      size: const Size(412, 915),
+      reduceMotion: true,
+    );
+    expect(find.byType(Math), findsOneWidget);
+    expect(find.textContaining('Quelle est la moyenne de'), findsOneWidget);
+    expect(find.text(answer), findsNothing);
+
+    await _tap(tester, find.text('Révéler la réponse'));
+    expect(find.byType(Math), findsNWidgets(2));
+    expect(find.text(answer), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 
   group('questionTextStyle', () {
     final text = theme.textTheme;

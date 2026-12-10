@@ -84,6 +84,8 @@ La réponse correcte doit être :
 
 N'ajoute aucune information externe au document.
 
+Pour une formule mathématique, écris le LaTeX entre deux délimiteurs `$$`, par exemple `$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n} x_i$$`. Le texte hors des délimiteurs reste du texte ordinaire. Applique cette convention aussi aux questions, aux faux choix, aux indices et aux explications, et n'échappe pas les antislashs du LaTeX dans le CSV.
+
 Pour chaque carte, renseigne `source` avec la section, le chapitre ou le paragraphe du document qui justifie la réponse. Utilise un libellé stable et précis, par exemple `Chapitre 2 — § 2.3`. N'invente pas de référence : si le document ne comporte pas de numérotation, reprends son titre de section.
 
 ## Faux choix
