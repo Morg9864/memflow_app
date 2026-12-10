@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:memflow/widgets/math_text.dart';
 
 void main() {
@@ -11,7 +11,12 @@ void main() {
           r'fin $$inachevee';
       final spans = MathText.spansFor(source, style: const TextStyle());
 
-      expect(spans.whereType<WidgetSpan>(), hasLength(2));
+      final formulas = spans.whereType<WidgetSpan>();
+      expect(formulas, hasLength(2));
+      for (final formula in formulas) {
+        expect(formula.alignment, PlaceholderAlignment.baseline);
+        expect(formula.baseline, TextBaseline.alphabetic);
+      }
       expect(
         spans.whereType<TextSpan>().map((span) => span.text ?? '').join(),
         contains(r'$$inachevee'),
@@ -31,7 +36,20 @@ void main() {
       );
 
       expect(find.byType(Math), findsOneWidget);
-      expect(find.text('Question : '), findsOneWidget);
+      expect(find.textContaining('Question : '), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('preserves unsupported formulas verbatim', (tester) async {
+      const source = r'$$\memflowUnsupported{x}$$';
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: MathText(text: source)),
+        ),
+      );
+
+      expect(find.text(source), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('leaves normal card text on the regular Text path', (

@@ -17,8 +17,8 @@ import '../../domain/models/models.dart';
 import '../../domain/models/study_planning.dart';
 import '../../domain/services/card_mode_service.dart';
 import '../../theme/app_theme.dart';
-import '../../widgets/ui.dart';
 import '../../widgets/math_text.dart';
+import '../../widgets/ui.dart';
 import 'mode_selection_sheet.dart';
 import 'study_controller.dart';
 
@@ -1477,14 +1477,14 @@ class _ReviewSidePanel extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Text(
-                      feedback.answer,
+                    MathText(
+                      text: feedback.answer,
                       style: theme.textTheme.titleLarge?.copyWith(color: tone),
                     ),
                     if (feedback.explanation != null) ...[
                       const SizedBox(height: 16),
-                      Text(
-                        feedback.explanation!,
+                      MathText(
+                        text: feedback.explanation!,
                         style: theme.textTheme.bodyLarge?.copyWith(color: tone),
                       ),
                     ],
@@ -2072,7 +2072,7 @@ class _McqMode extends StatelessWidget {
           showHint: !hasValidatedAnswer,
         ),
         SizedBox(height: compact ? 10 : AppSpacing.lg),
-        if (gridAnswers)
+        if (gridAnswers && !options.any(MathText.containsFormula))
           LayoutBuilder(
             builder: (context, constraints) {
               final optionWidth = (constraints.maxWidth - _tabletGridGap) / 2;
@@ -2430,7 +2430,10 @@ class _ClozeMode extends StatelessWidget {
                   children: [
                     for (final token in tokens)
                       if (!token.isGap)
-                        ...MathText.spansFor(token.text, style: promptStyle)
+                        ...MathText.spansFor(
+                          token.text ?? '',
+                          style: promptStyle,
+                        )
                       else
                         WidgetSpan(
                           alignment: PlaceholderAlignment.middle,
@@ -2593,8 +2596,8 @@ class _ClozeBlankChip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Flexible(
-                    child: Text(
-                      text,
+                    child: MathText(
+                      text: text,
                       textAlign: TextAlign.center,
                       style:
                           (tablet
@@ -2665,8 +2668,8 @@ class _ClozeWordChip extends StatelessWidget {
               child: Center(
                 widthFactor: 1,
                 heightFactor: 1,
-                child: Text(
-                  text,
+                child: MathText(
+                  text: text,
                   style:
                       (tablet
                               ? theme.textTheme.bodyLarge?.copyWith(
@@ -2840,7 +2843,7 @@ class _TrueFalseMode extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               const SectionLabel('Cette réponse est-elle correcte ?'),
               const SizedBox(height: AppSpacing.md),
-              Text(proposition, style: theme.textTheme.headlineSmall),
+              MathText(text: proposition, style: theme.textTheme.headlineSmall),
             ],
           ),
         ),

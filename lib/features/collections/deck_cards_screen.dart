@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/app_theme.dart';
 import '../../app/providers.dart';
 import '../../domain/models/models.dart';
+import '../../widgets/math_text.dart';
 import '../../widgets/ui.dart';
 import 'collection_list_widgets.dart';
 import 'paginated_list_controller.dart';
@@ -202,15 +203,15 @@ class _CardTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    card.question,
+                  MathText(
+                    text: card.question,
                     style: theme.textTheme.bodyMedium,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    card.correctAnswer,
+                  MathText(
+                    text: card.correctAnswer,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),

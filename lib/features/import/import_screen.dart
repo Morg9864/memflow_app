@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../theme/app_theme.dart';
 import '../../app/providers.dart';
 import '../../domain/models/models.dart';
+import '../../widgets/math_text.dart';
 import '../../widgets/ui.dart';
 
 class ImportScreen extends ConsumerStatefulWidget {
@@ -592,7 +593,10 @@ class _PreviewCard extends StatelessWidget {
                           style: theme.textTheme.labelMedium,
                         ),
                         const SizedBox(height: AppSpacing.xs),
-                        Text(card.question, style: theme.textTheme.titleMedium),
+                        MathText(
+                          text: card.question,
+                          style: theme.textTheme.titleMedium,
+                        ),
                       ],
                     ),
                   ),
