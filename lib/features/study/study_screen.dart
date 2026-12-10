@@ -18,6 +18,7 @@ import '../../domain/models/study_planning.dart';
 import '../../domain/services/card_mode_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/ui.dart';
+import '../../widgets/math_text.dart';
 import 'mode_selection_sheet.dart';
 import 'study_controller.dart';
 
@@ -1635,8 +1636,8 @@ class _FlashcardModeState extends State<_FlashcardMode>
                 child: SectionLabel(widget.reversed ? 'Concept' : 'Question'),
               ),
               const SizedBox(height: AppSpacing.md),
-              Text(
-                text,
+              MathText(
+                text: text,
                 textAlign: TextAlign.center,
                 style: questionTextStyle(theme.textTheme, text, tablet: tablet),
               ),
@@ -1687,8 +1688,8 @@ class _FlashcardModeState extends State<_FlashcardMode>
             children: [
               const SectionLabel('Question'),
               const SizedBox(height: 12),
-              Text(
-                reversed ? card.correctAnswer : card.question,
+              MathText(
+                text: reversed ? card.correctAnswer : card.question,
                 style: tablet
                     ? theme.textTheme.headlineSmall
                     : theme.textTheme.titleLarge,
@@ -1699,16 +1700,16 @@ class _FlashcardModeState extends State<_FlashcardMode>
                 const SizedBox(height: 18),
                 SectionLabel(reversed ? 'Concept visé' : 'Réponse'),
                 const SizedBox(height: 12),
-                Text(
-                  answer,
+                MathText(
+                  text: answer,
                   style: tablet
                       ? questionTextStyle(theme.textTheme, answer, tablet: true)
                       : theme.textTheme.headlineMedium,
                 ),
                 if (card.explanation != null) ...[
                   const SizedBox(height: 18),
-                  Text(
-                    card.explanation!,
+                  MathText(
+                    text: card.explanation!,
                     style: tablet
                         ? theme.textTheme.bodyLarge?.copyWith(
                             fontSize: _tabletTextSize,
@@ -1818,8 +1819,8 @@ class _QuestionCard extends StatelessWidget {
             children: [
               SectionLabel(label),
               SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md),
-              Text(
-                question,
+              MathText(
+                text: question,
                 style: questionTextStyle(
                   theme.textTheme,
                   question,
@@ -1867,8 +1868,8 @@ class _HintDisclosure extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: Text(
-                hint,
+              child: MathText(
+                text: hint,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   fontFamily: 'Lora',
                   fontStyle: FontStyle.italic,
@@ -1967,8 +1968,8 @@ class _FeedbackCardState extends State<_FeedbackCard> {
               ],
             ),
             const SizedBox(height: 10),
-            Text(
-              widget.answer,
+            MathText(
+              text: widget.answer,
               style: theme.textTheme.titleLarge?.copyWith(color: tone.text),
             ),
             if (explanation != null) ...[
@@ -1978,8 +1979,8 @@ class _FeedbackCardState extends State<_FeedbackCard> {
                 // Lignes lisibles dans une carte large.
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 680),
-                  child: Text(
-                    explanation,
+                  child: MathText(
+                    text: explanation,
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: tone.text,
                     ),
@@ -2333,8 +2334,8 @@ class _McqOptionTile extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            text,
+                          MathText(
+                            text: text,
                             style: _answerStyle(
                               context,
                               tablet,
@@ -2429,7 +2430,7 @@ class _ClozeMode extends StatelessWidget {
                   children: [
                     for (final token in tokens)
                       if (!token.isGap)
-                        TextSpan(text: token.text)
+                        ...MathText.spansFor(token.text, style: promptStyle)
                       else
                         WidgetSpan(
                           alignment: PlaceholderAlignment.middle,
